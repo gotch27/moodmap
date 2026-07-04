@@ -4,10 +4,12 @@ import type { NextRequest } from "next/server";
 
 export async function GET(request: NextRequest) {
   const returnTo = request.nextUrl.searchParams.get("returnTo") ?? "/dashboard";
+  const redirectUri = process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI ?? `${request.nextUrl.origin}/callback`;
+
   redirect(
     await getSignInUrl({
       returnTo,
-      redirectUri: process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI ?? "http://localhost:3000/callback"
+      redirectUri
     })
   );
 }

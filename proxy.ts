@@ -1,7 +1,11 @@
 import { authkitProxy } from "@workos-inc/authkit-nextjs";
 
+const workosRedirectUri =
+  process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}/callback` : "http://localhost:3000/callback");
+
 export default authkitProxy({
-  redirectUri: process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI ?? "http://localhost:3000/callback",
+  redirectUri: workosRedirectUri,
   middlewareAuth: {
     enabled: true,
     unauthenticatedPaths: ["/", "/login", "/callback", "/api/health"]
