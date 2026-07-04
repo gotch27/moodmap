@@ -1,5 +1,5 @@
-import { createNextRoute } from "@gotch/nextsignal/next";
 import { app } from "@/nextsignal/app";
+import { createSafeNextRoute } from "@/nextsignal/safe-route";
 
 export const runtime = "nodejs";
-export const GET = createNextRoute(app, "weeklySummary.get");
+export const GET = createSafeNextRoute(app, "weeklySummary.get");
