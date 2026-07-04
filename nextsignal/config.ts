@@ -1,18 +1,26 @@
 import { loadEnvConfig } from "@next/env";
-import { createConfig, envConfigProvider, jsonConfigProvider } from "@gotch/nextsignal";
+import { createConfig, envConfigProvider, objectConfigProvider } from "@gotch/nextsignal";
 
 // Load root .env files for runtimes that do not run inside Next.js, such as
 // `npm run worker`, ORM config files, and one-off scripts.
 loadEnvConfig(process.cwd());
 
-// Configuration is intentionally app-owned. This starter loads committed JSON
-// defaults first, then overlays process.env values prefixed with NEXTSIGNAL_.
-//
-// Example:
-// NEXTSIGNAL_LOGGING__LEVEL=debug maps to config path `logging.level`.
+const defaultConfig = {
+  app: {
+    name: "MoodMap",
+    environment: "development"
+  },
+  logging: {
+    level: "info"
+  },
+  worker: {
+    enabled: false
+  }
+};
+
 export const config = createConfig({
   providers: [
-    jsonConfigProvider("config/default.json"),
+    objectConfigProvider(defaultConfig, "defaults"),
     envConfigProvider({ prefix: "NEXTSIGNAL_" })
   ]
 });
