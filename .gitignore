@@ -5,6 +5,7 @@ dist
 lib/generated
 .env
 .env.local
+.env.vercel
 .env.development
 .env.production
 .env*.local
