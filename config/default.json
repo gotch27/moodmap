@@ -1,0 +1,12 @@
+{
+  "app": {
+    "name": "MoodMap",
+    "environment": "development"
+  },
+  "logging": {
+    "level": "info"
+  },
+  "worker": {
+    "enabled": false
+  }
+}
